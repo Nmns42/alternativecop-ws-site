@@ -1,4 +1,5 @@
-/* COP Alternativa V2.1 : JavaScript sans dépendance, aucun appel réseau. */
+/* COP Alternativa V2.1 : JavaScript sans dépendance, aucun appel réseau
+   (seule exception : le formulaire de don HelloAsso, chargé au clic du visiteur). */
 (function () {
   "use strict";
 
@@ -160,6 +161,38 @@
       });
     });
   });
+
+  /* ---------- Dons HelloAsso : formulaire chargé uniquement au clic ----------
+     Aucune requête vers HelloAsso tant que le visiteur n'a pas cliqué. */
+  var HA_ORIGIN = "https://www.helloasso.com";
+  if (CFG.helloassoUrl && CFG.helloassoUrl.indexOf(HA_ORIGIN + "/") === 0) {
+    document.querySelectorAll("a[data-helloasso]").forEach(function (a) { a.setAttribute("href", CFG.helloassoUrl); });
+  }
+  var donateBtn = document.getElementById("donate-load");
+  var donateBox = document.getElementById("donate-embed");
+  var donateFrame = null;
+  if (donateBtn && donateBox && CFG.helloassoWidget && CFG.helloassoWidget.indexOf(HA_ORIGIN + "/") === 0) {
+    donateBtn.addEventListener("click", function () {
+      donateFrame = document.createElement("iframe");
+      donateFrame.src = CFG.helloassoWidget;
+      donateFrame.title = t("don.frameTitle");
+      donateFrame.setAttribute("data-i18n-attr", "title:don.frameTitle");
+      donateFrame.setAttribute("allow", "payment");
+      donateFrame.setAttribute("allowtransparency", "true");
+      donateBox.textContent = "";
+      donateBox.classList.add("is-loaded");
+      donateBox.appendChild(donateFrame);
+      donateFrame.focus();
+    });
+    /* Le widget HelloAsso transmet sa hauteur : on ajuste l'iframe (origine vérifiée). */
+    window.addEventListener("message", function (e) {
+      if (!donateFrame || e.origin !== HA_ORIGIN || e.source !== donateFrame.contentWindow) return;
+      var h = e.data && Number(e.data.height);
+      if (h > 200 && h < 5000) donateFrame.style.height = Math.ceil(h) + "px";
+    });
+  } else if (donateBox) {
+    donateBox.hidden = true;
+  }
 
   /* ---------- Sommaire de la documentation : section active ---------- */
   var toc = document.querySelector(".docs-toc");
