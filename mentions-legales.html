@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src https://www.helloasso.com">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex">
   <title>Aviso legal, privacidad y seguridad | COP Alternativa WS</title>
@@ -32,6 +32,7 @@
           <li><a href="index.html#camino" data-i18n="nav.journal">Camino a 2027</a></li>
           <li><a href="index.html#organizacion" data-i18n="nav.org">Organización</a></li>
           <li><a href="documentation.html" data-i18n="nav.docs">Documentación</a></li>
+          <li><a href="index.html#donar" data-i18n="nav.donate">Donar</a></li>
           <li><a class="btn btn-red btn-sm" href="index.html#contact" data-i18n="nav.act">Contacto</a></li>
         </ul>
       </nav>
@@ -92,7 +93,7 @@
           <h2 id="l4"><span data-i18n="legal.h4"></span></h2>
           <div class="rich" data-i18n="legal.security"></div>
           <ul class="sec-list" dir="ltr">
-            <li><code>Content-Security-Policy</code>: default-src 'self'; script-src 'self'; frame-ancestors 'none'</li>
+            <li><code>Content-Security-Policy</code>: default-src 'self'; script-src 'self'; frame-src https://www.helloasso.com; frame-ancestors 'none'</li>
             <li><code>Strict-Transport-Security</code>: max-age=63072000; includeSubDomains; preload</li>
             <li><code>X-Content-Type-Options</code>: nosniff</li>
             <li><code>X-Frame-Options</code>: DENY</li>
@@ -133,6 +134,7 @@
         <ul class="footer-links">
           <li><a href="index.html" data-i18n="footer.home"></a></li>
           <li><a href="documentation.html" data-i18n="nav.docs"></a></li>
+          <li><a href="index.html#donar" data-i18n="nav.donate"></a></li>
           <li><a href="documentation.html#d-fuentes" data-i18n="footer.sources"></a></li>
         </ul>
       </div>

@@ -7,6 +7,12 @@ window.SITE_CONFIG = {
   instagram: "cop_ws",
   instagramUrl: "https://www.instagram.com/cop_ws/",
 
+  /* Collecte de dons HelloAsso (association Jeunesse Active Sahraoui - JAS).
+     Le formulaire intégré n'est chargé qu'au clic du visiteur (voir script.js).
+     Si l'adresse change, mettre aussi à jour frame-src dans la CSP des pages et _headers. */
+  helloassoUrl: "https://www.helloasso.com/associations/jeunesse-active-sahraoui-jas/collectes/alternative-cop-western-sahara",
+  helloassoWidget: "https://www.helloasso.com/associations/jeunesse-active-sahraoui-jas/collectes/alternative-cop-western-sahara/widget",
+
   /* Date de l'événement (heure d'Algérie, UTC+1) */
   eventStart: "2027-02-01T00:00:00+01:00",
   eventEnd: "2027-02-06T00:00:00+01:00",

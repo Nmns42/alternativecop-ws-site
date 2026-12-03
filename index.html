@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src https://www.helloasso.com">
   <meta name="referrer" content="no-referrer">
   <title>COP Alternativa WS | 1–5 febrero 2027</title>
   <meta name="description" content="COP Alternativa / COP Alternative / مؤتمر المناخ البديل: encuentro internacional en los campamentos de refugiados saharauis, 1–5 de febrero de 2027. Justicia climática, derechos humanos y autodeterminación.">
@@ -36,6 +36,7 @@
           <li><a href="index.html#camino" data-i18n="nav.journal">Camino a 2027</a></li>
           <li><a href="index.html#organizacion" data-i18n="nav.org">Organización</a></li>
           <li><a href="documentation.html" data-i18n="nav.docs">Documentación</a></li>
+          <li><a href="index.html#donar" data-i18n="nav.donate">Donar</a></li>
           <li><a class="btn btn-red btn-sm" href="index.html#contact" data-i18n="nav.act">Contacto</a></li>
         </ul>
       </nav>
@@ -329,7 +330,39 @@
       </div>
     </section>
 
-    <!-- ================= 05 ORGANISATION ================= -->
+    <!-- ================= 05 FAIRE UN DON (HelloAsso) =================
+         Le formulaire HelloAsso n'est chargé qu'au clic (voir script.js) :
+         aucune ressource tierce n'est chargée à l'ouverture de la page. -->
+    <section id="donar" class="section section-alt" aria-labelledby="donar-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker" data-i18n="don.kicker"></p>
+          <h2 id="donar-title" data-i18n="don.title"></h2>
+          <p class="lead" data-i18n="don.lead"></p>
+        </header>
+
+        <div class="donate-grid">
+          <div class="card donate-card">
+            <h3 data-i18n="don.howTitle"></h3>
+            <div class="rich" data-i18n="don.how"></div>
+            <div class="cta-row">
+              <a class="btn btn-red" data-helloasso href="https://www.helloasso.com/associations/jeunesse-active-sahraoui-jas/collectes/alternative-cop-western-sahara" target="_blank" rel="noopener noreferrer" data-i18n="don.btn"></a>
+            </div>
+          </div>
+          <figure class="donate-qr">
+            <img src="assets/don/helloasso-qr.png" width="552" height="552" loading="lazy" data-i18n-attr="alt:don.qrAlt" alt="">
+            <figcaption data-i18n="don.qr"></figcaption>
+          </figure>
+        </div>
+
+        <div class="donate-embed" id="donate-embed">
+          <p class="small" data-i18n="don.notice"></p>
+          <button type="button" class="btn btn-paper" id="donate-load" data-i18n="don.load"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 06 ORGANISATION ================= -->
     <section id="organizacion" class="section" aria-labelledby="org-title">
       <div class="wrap">
         <header class="section-head">
@@ -365,6 +398,7 @@
         <p class="footer-title" data-i18n="footer.site"></p>
         <ul class="footer-links">
           <li><a href="documentation.html" data-i18n="nav.docs"></a></li>
+          <li><a href="index.html#donar" data-i18n="nav.donate"></a></li>
           <li><a href="documentation.html#d-fuentes" data-i18n="footer.sources"></a></li>
           <li><a href="mentions-legales.html" data-i18n="footer.legal"></a></li>
         </ul>
